@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.ics
+resultat*.json
+.env
+.env.*
+!.env.example
+*.pyc
+*.log
+*.zip
+manual_shifts.json
+manual_shifts.tmp
+session.json
+session-*.tmp
+build/
+dist/
+*.spec
