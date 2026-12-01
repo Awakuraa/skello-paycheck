@@ -10,8 +10,8 @@ PUBLIC = [
     '.gitattributes', '.gitignore', '.env.example', 'README.md',
     'GITHUB_DESCRIPTION.md', 'PRIVACY_AUDIT.md', 'app_paths.py', 'interface.py', 'skello_money.py',
     'manual_shifts.py', 'session_store.py', 'prepare_release.py', 'build.ps1',
-    'requirements.txt', 'requirements-build.txt', 'test_calcul.py', 'test_manual.py',
-    'Lancer Skello Money.bat', 'assets/logo.png', 'assets/logo.ico', 'assets/README.md',
+    'requirements.txt', 'requirements-build.txt', 'test_calculation.py', 'test_manual_shifts.py',
+    'Launch Skello Money.bat', 'assets/logo.png', 'assets/logo.ico', 'assets/README.md',
     'dist/SkelloMoney.exe',
 ]
 

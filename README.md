@@ -50,7 +50,7 @@ py -3.13 -m venv "$dev\.venv"
 & "$dev\.venv\Scripts\python.exe" -m pip install -r requirements-build.txt
 & "$dev\.venv\Scripts\python.exe" -B interface.py
 # Tests
-& "$dev\.venv\Scripts\python.exe" -B -m unittest test_calcul test_manual
+& "$dev\.venv\Scripts\python.exe" -B -m unittest test_calculation test_manual_shifts
 # Windows executable
 powershell -ExecutionPolicy Bypass -File build.ps1
 # Public source + executable archive
@@ -68,7 +68,7 @@ Requires JDK 17+ and the Android SDK (platform 35). Set `sdk.dir` in `android/lo
 ```bash
 cd android
 ./gradlew assembleRelease          # app/build/outputs/apk/release/app-release.apk
-node --test tests/calc.test.js     # same cases as test_calcul.py / test_manual.py
+node --test tests/calc.test.js     # same cases as test_calculation.py / test_manual_shifts.py
 ```
 
 Without `SKELLO_KEYSTORE` (+ `SKELLO_KEYSTORE_PASSWORD`, `SKELLO_KEY_ALIAS`, `SKELLO_KEY_PASSWORD`), the release APK is signed with the local debug key: fine for sideloading, but an update built on another machine must be uninstalled first.

@@ -1,5 +1,5 @@
-// Mêmes cas que test_calcul.py et test_manual.py, pour le moteur JavaScript de l'APK.
-// Lancer : node --test android/tests/calc.test.js
+// Same cases as test_calculation.py and test_manual_shifts.py, for the APK's JavaScript engine.
+// Run: node --test android/tests/calc.test.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const C = require('../app/src/main/assets/www/calc.js');
