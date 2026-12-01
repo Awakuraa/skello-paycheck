@@ -1,0 +1,61 @@
+name: Android APK
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the APK to
+        required: true
+        default: skello
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Test calculation engine
+        run: node --test android/tests/calc.test.js
+
+      - name: Load signing key (optional)
+        env:
+          KEYSTORE_BASE64: ${{ secrets.SKELLO_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "SKELLO_KEYSTORE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::No SKELLO_KEYSTORE_BASE64 secret: the APK is signed with a temporary debug key."
+          fi
+
+      - name: Build APK
+        working-directory: android
+        env:
+          SKELLO_KEYSTORE_PASSWORD: ${{ secrets.SKELLO_KEYSTORE_PASSWORD }}
+          SKELLO_KEY_ALIAS: ${{ secrets.SKELLO_KEY_ALIAS }}
+          SKELLO_KEY_PASSWORD: ${{ secrets.SKELLO_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+
+      - name: Attach APK to release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.release.tag_name || inputs.tag }}
+        run: |
+          cp android/app/build/outputs/apk/release/app-release.apk SkelloMoney.apk
+          gh release upload "$TAG" SkelloMoney.apk --clobber --repo "$GITHUB_REPOSITORY"
