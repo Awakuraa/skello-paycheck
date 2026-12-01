@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Skello Money</title>
+<style>
+  :root {
+    --bg: #101a20; --panel: #1a2831; --panel-2: #243641; --field: #101c24; --line: #344852;
+    --text: #eef5f3; --muted: #9aafb8; --green: #9ee7c0; --green-2: #bdf5d7; --danger: #ff9b9b;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); }
+  body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 18px 16px 40px; max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 10px 0 4px; }
+  h2 { font-size: 12px; letter-spacing: .08em; color: var(--green); margin: 0 0 12px; font-weight: 700; }
+  p { margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12.5px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .06em; color: var(--green); font-size: 13px; }
+  .brand img { width: 40px; height: 40px; border-radius: 50%; }
+  .panel { background: var(--panel); border-radius: var(--radius); padding: 16px; margin-top: 14px; }
+  .hero .label { font-size: 12px; font-weight: 700; letter-spacing: .06em; color: var(--muted); }
+  .hero .net { font-size: 36px; font-weight: 800; color: var(--green); margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .stat { background: var(--panel-2); border-radius: 10px; padding: 10px 12px; }
+  .stat b { display: block; font-size: 20px; font-variant-numeric: tabular-nums; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  label { display: block; font-size: 12.5px; color: var(--muted); min-width: 0; }
+  input { width: 100%; min-width: 0; margin-top: 5px; background: var(--field); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 11px 12px; font: inherit; min-height: 46px; }
+  input:focus { outline: none; border-color: var(--green); }
+  input[type=date], input[type=time] { color-scheme: dark; }
+  .secret { display: flex; gap: 8px; align-items: flex-end; }
+  .secret > label { flex: 1; }
+  button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 12px 14px; min-height: 46px; background: #2b414c; color: var(--text); cursor: pointer; }
+  button.primary { background: var(--green); color: var(--bg); }
+  button.primary:active { background: var(--green-2); }
+  button:disabled { opacity: .5; }
+  button.ghost { background: transparent; border: 1px solid var(--line); }
+  button.icon { min-width: 46px; padding: 0 12px; }
+  .row { display: flex; gap: 10px; margin-top: 12px; }
+  .row > * { flex: 1; }
+  details summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "▾"; color: var(--muted); transition: transform .2s; }
+  details[open] summary::after { transform: rotate(180deg); }
+  details summary h2 { margin: 0; }
+  details[open] summary { margin-bottom: 12px; }
+  .stack > * + * { margin-top: 12px; }
+  #status { color: var(--green); font-size: 13.5px; margin-top: 14px; min-height: 1.4em; }
+  #status.error { color: var(--danger); }
+  .toolbar { display: flex; justify-content: space-between; align-items: center; margin: 22px 0 10px; gap: 10px; }
+  .toolbar h2 { margin: 0; }
+  .toolbar button { min-height: 40px; padding: 8px 12px; font-size: 13.5px; }
+  .day { background: var(--panel); border-radius: 12px; padding: 12px 14px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; margin-bottom: 8px; }
+  .day .when { font-weight: 700; }
+  .day .amount { font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+  .day .detail { color: var(--muted); font-size: 12.5px; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 700; color: var(--bg); background: var(--green); border-radius: 6px; padding: 1px 6px; margin-left: 6px; vertical-align: 1px; }
+  .badge.manual { background: #6fb5d8; }
+  .empty { color: var(--muted); text-align: center; padding: 22px 10px; border: 1px dashed var(--line); border-radius: 12px; }
+  footer { color: var(--muted); font-size: 12px; margin-top: 18px; }
+  footer a { color: var(--green); }
+  dialog { width: min(100vw - 24px, 560px); max-height: calc(100vh - 40px); background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; }
+  dialog::backdrop { background: rgba(0,0,0,.6); }
+  dialog h3 { margin: 0; font-size: 20px; }
+  .shift { display: flex; align-items: center; justify-content: space-between; background: var(--panel); border-radius: 10px; padding: 8px 8px 8px 12px; margin-top: 8px; }
+  .shift button { min-height: 38px; padding: 6px 12px; color: var(--danger); background: transparent; border: 1px solid var(--line); }
+  .three { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .three > :first-child { grid-column: 1 / -1; }
+  @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="logo.png" alt="">SKELLO / MONEY</div>
+    <h1>Ton temps mérite des chiffres clairs.</h1>
+    <p class="muted">Ton planning, tes pauses et ton net estimé, avec le brut en repère.</p>
+  </header>
+
+  <section class="panel hero" aria-live="polite">
+    <div class="label">NET ESTIMÉ · AVANT IMPÔT</div>
+    <div class="net" id="net">—</div>
+    <div class="muted" id="gross">Brut : —</div>
+    <div class="muted small" id="netHint">Hypothèse : net = 78 % du brut</div>
+    <div class="stats">
+      <div class="stat"><span class="muted small">Heures payées</span><b id="hours">—</b></div>
+      <div class="stat"><span class="muted small">Pauses déduites</span><b id="pauses">—</b></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>01 &nbsp; PÉRIODE</h2>
+    <div class="grid">
+      <label>Du<input type="date" id="start"></label>
+      <label>Au<input type="date" id="end"></label>
+    </div>
+    <div class="row">
+      <button class="ghost" id="importBtn" type="button">Importer un .ics</button>
+      <button class="primary" id="syncBtn" type="button">Actualiser →</button>
+    </div>
+    <input type="file" id="fileInput" accept=".ics,text/calendar,*/*" hidden>
+    <div id="status" role="status">Connecte ton calendrier ou importe un fichier .ics pour commencer.</div>
+  </section>
+
+  <details class="panel" id="settings">
+    <summary><h2>02 &nbsp; TON CALENDRIER &amp; RÉGLAGES</h2></summary>
+    <div class="stack">
+      <div class="secret">
+        <label>Lien personnel Skello (https:// ou webcal://)<input type="password" id="url" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url" placeholder="webcal://…"></label>
+        <button class="icon ghost" id="toggleUrl" type="button" aria-label="Afficher le lien">👁</button>
+      </div>
+      <div class="grid">
+        <label>Taux brut · €/h<input id="rate" inputmode="decimal"></label>
+        <label>Pause · min/h<input id="pause" inputmode="decimal"></label>
+        <label>Net / brut · %<input id="net_percent" inputmode="decimal"></label>
+        <label>Filtre du titre<input id="filter" placeholder="facultatif"></label>
+      </div>
+      <p class="muted small">3 min/h = 24 min sur 8 h planifiées → 7 h 36 payées. Mets 0 si les pauses sont déjà exclues.</p>
+      <button id="saveBtn" type="button" style="width:100%">Sauvegarder la session</button>
+    </div>
+  </details>
+
+  <div class="toolbar">
+    <h2>03 &nbsp; DÉTAIL PAR JOUR</h2>
+    <button class="primary" id="manualBtn" type="button">+ Journées</button>
+  </div>
+  <div id="days"><div class="empty">Aucun calcul pour l’instant.</div></div>
+
+  <footer>
+    Dimanche +30 % inclus, après déduction des pauses • Hors autres primes, majorations et mensualisation. Ce n’est pas un bulletin de paie.
+    Lien, réglages et ajouts restent sur ce téléphone.
+  </footer>
+
+  <dialog id="manualDialog">
+    <form method="dialog" id="manualForm">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Mes journées prévisionnelles</h3>
+        <button class="icon ghost" value="close" aria-label="Fermer">✕</button>
+      </div>
+      <p class="muted small" style="margin:6px 0 12px">Ajouts locaux · pauses et dimanche +30 % appliqués automatiquement. Fin avant début = lendemain. Pour une coupure, ajoute deux créneaux.</p>
+      <div class="three">
+        <label>Jour<input type="date" id="mDay" required></label>
+        <label>Début<input type="time" id="mStart" value="09:00" required></label>
+        <label>Fin<input type="time" id="mEnd" value="17:00" required></label>
+      </div>
+      <button class="primary" id="mAdd" type="button" style="width:100%;margin-top:12px">Ajouter le créneau</button>
+      <p id="mError" class="small" style="color:var(--danger);margin-top:8px"></p>
+      <div id="mList"></div>
+    </form>
+  </dialog>
+
+  <script src="ical.min.js"></script>
+  <script src="calc.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'io.github.awakuraa.skellomoney'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'io.github.awakuraa.skellomoney'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        // Signature facultative via variables d'environnement ; sinon clé de debug locale.
+        release {
+            def store = System.getenv('SKELLO_KEYSTORE')
+            if (store) {
+                storeFile file(store)
+                storePassword System.getenv('SKELLO_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('SKELLO_KEY_ALIAS')
+                keyPassword System.getenv('SKELLO_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('SKELLO_KEYSTORE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
