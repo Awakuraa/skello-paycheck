@@ -96,6 +96,20 @@ powershell -ExecutionPolicy Bypass -File build.ps1
 
 The CLI remains available through `skello_money.py --help` and reads the local data folder. `.env.example` contains empty/example settings only. Build output goes to `dist/`; temporary build files remain outside the project.
 
+### Android (APK)
+
+`android/` contient une version Android autonome : interface web locale dans une WebView, même moteur de calcul porté en JavaScript (`android/app/src/main/assets/www/calc.js`, lecture ICS via [ical.js](https://github.com/kewisch/ical.js), MPL-2.0). Le lien Skello est téléchargé nativement en HTTPS ; un lien `webcal://` touché dans un email ou un fichier `.ics` ouvert avec l’application est pris en charge. Réglages, session et ajouts restent dans le stockage privé de l’application. Le fuseau est fixé à Europe/Paris.
+
+Requires JDK 17+ and the Android SDK (platform 35). Set `sdk.dir` in `android/local.properties` or `ANDROID_HOME`.
+
+```bash
+cd android
+./gradlew assembleRelease          # app/build/outputs/apk/release/app-release.apk
+node --test tests/calc.test.js     # mêmes cas que test_calcul.py / test_manual.py
+```
+
+Without `SKELLO_KEYSTORE` (+ `SKELLO_KEYSTORE_PASSWORD`, `SKELLO_KEY_ALIAS`, `SKELLO_KEY_PASSWORD`), the release APK is signed with the local debug key: fine for sideloading, but an update built on another machine must be uninstalled first.
+
 ## Project notes / À propos
 
 Independent community project; not affiliated with or endorsed by Skello. The supplied character illustration is used as the project icon. No ownership of the character or third-party artwork is claimed. No blanket license is granted for that artwork; dependencies retain their respective licenses.
