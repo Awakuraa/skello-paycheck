@@ -1,24 +1,17 @@
-# Contrôle du paquet public / Public package check
+# Public package check
 
-Le contrôle porte sur les fichiers publics du projet, le contenu décompressé de
-l’exécutable et l’archive `SkelloMoney-GitHub.zip`.
+The check covers the project’s public files, the unpacked contents of the
+executable and the `SkelloMoney-GitHub.zip` archive.
 
-- Les véritables `.env`, sessions et ajouts manuels ont été déplacés vers le dossier privé de l’application.
-- L’environnement Python, les caches et les journaux de compilation sont hors du projet.
-- Les sources et ressources publiques ne contiennent pas le lien personnel Skello, le chemin du profil utilisateur ni les adresses d’auteur Git recherchées.
-- L’exécutable a été inspecté, y compris ses archives Python internes : les mêmes données privées n’y ont pas été détectées.
-- L’archive suit une liste explicite de fichiers ; un manifeste SHA-256 en décrit le contenu.
-- L’archive ne contient ni `.git`, ni historique, ni métadonnées d’auteur Git. Le dépôt local d’origine conserve son historique : utiliser l’archive pour créer un nouveau dépôt public.
+- The real `.env`, sessions and manual shifts were moved to the application’s private data folder.
+- The Python environment, caches and build logs are outside the project.
+- Public sources and resources do not contain the personal Skello link, the user profile path or the Git author email addresses searched for.
+- The executable was inspected, including its internal Python archives: the same private data was not detected.
+- The archive follows an explicit file list; a SHA-256 manifest describes its contents.
+- The archive contains no `.git`, history or Git author metadata. The original local repository keeps its history: use the archive to create a fresh public repository.
 
-Le contrôle n’est valable que pour les fichiers préparés ici. Toute nouvelle
-sauvegarde, capture, pièce jointe ou modification doit être contrôlée avant partage.
-`prepare_release.py` vérifie les sources et reconstruit le paquet public à partir
-de la liste autorisée ; il ne remplace pas l’inspection approfondie des nouveaux
-exécutables. Les captures de vrais plannings ne doivent pas être ajoutées au dépôt.
-
-The public source, executable contents and release archive were checked for the
-known private calendar link, local profile paths and Git author email addresses.
-None were detected in the prepared package. Personal data and development files
-remain outside the project. Git history is excluded from the ZIP; the original
-local repository keeps its history. Use the ZIP to create a fresh public repository.
-Recheck any future changes before sharing.
+This check is only valid for the files prepared here. Any new save, screenshot,
+attachment or change must be checked before sharing. `prepare_release.py`
+verifies the sources and rebuilds the public package from the allowed list; it
+does not replace a thorough inspection of new executables. Screenshots of real
+schedules must not be added to the repository.
